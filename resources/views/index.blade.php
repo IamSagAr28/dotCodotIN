@@ -4,8 +4,8 @@
     <title>Li-Mat Soft Solutions | Future-Ready Courses for Students &amp; Professionals</title>
     <meta name="description" content="Upgrade your skills with industry-focused courses. From Cyber Security to Digital Technologies — hands-on training that builds real-world expertise in Bengaluru.">
     <link rel="canonical" href="{{ url('/') }}">
-    <link rel="stylesheet" href="{{('css/category-slideshow.css') }}">
-    <link rel="stylesheet" href="{{ 'css/style.css' }}"
+    <link rel="stylesheet" href="{{ asset('css/category-slideshow.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
     <script src="{{ asset('js/category-slideshow.js') }}" defer></script>
 @endsection
 

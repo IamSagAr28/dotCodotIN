@@ -1,6 +1,6 @@
 FROM php:8.2-apache
 
-# Install system dependencies and Node.js 20 for Vite build
+# Install system dependencies
 RUN apt-get update && apt-get install -y \
     git \
     unzip \
@@ -8,8 +8,6 @@ RUN apt-get update && apt-get install -y \
     libzip-dev \
     libsqlite3-dev \
     libonig-dev \
-    && curl -fsSL https://deb.nodesource.com/setup_20.x | bash - \
-    && apt-get install -y nodejs \
     && docker-php-ext-install pdo pdo_sqlite pdo_mysql mbstring zip \
     && a2enmod rewrite \
     && apt-get clean && rm -rf /var/lib/apt/lists/*
@@ -27,11 +25,8 @@ WORKDIR /var/www/html
 # Copy application source
 COPY . .
 
-# Install PHP dependencies and build frontend assets
-RUN composer install --no-dev --optimize-autoloader --no-interaction \
-    && npm install \
-    && npm run build \
-    && rm -rf node_modules
+# Install PHP dependencies (prebuilt Vite assets are in public/build)
+RUN composer install --no-dev --optimize-autoloader --no-interaction
 
 # Prepare startup script and permissions
 RUN sed -i 's/\r$//' docker/start.sh \
