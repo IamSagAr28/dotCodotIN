@@ -1,0 +1,490 @@
+:root {
+    --java-primary: #FFC107;
+    --java-secondary: #0d1b3e;
+    --java-bg-dark: #0d1b3e;
+    --java-text-light: #f8f9fa;
+    --java-glass-bg: rgba(255, 255, 255, 0.05);
+    --java-glass-border: rgba(255, 255, 255, 0.1);
+    --java-secondary-btn-border: rgba(255, 255, 255, 0.3);
+    --java-secondary-btn-text: #f8f9fa;
+}
+
+.java-modern-hero {
+    position: relative;
+    padding: 2rem 0 6rem;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    background-color: var(--java-bg-dark);
+    overflow: hidden;
+}
+
+/* Hero Background Layer */
+.java-dynamic-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('../assets/java-hero-modern.png');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.15;
+    z-index: 0;
+    filter: saturate(1.2) contrast(1.1);
+}
+
+.java-gradient-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg,
+            rgba(13, 27, 62, 0.95) 0%,
+            rgba(3, 7, 18, 0.85) 50%,
+            rgba(255, 193, 7, 0.15) 100%);
+    z-index: 1;
+}
+
+.java-hero-container {
+    position: relative;
+    z-index: 10;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+/* Content Area */
+.java-hero-content {
+    animation: fadeInUp 1s ease-out forwards;
+}
+
+.java-tagline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    background: var(--java-primary);
+    border: none;
+    border-radius: 50px;
+    color: #000;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 2rem;
+    text-transform: uppercase;
+    backdrop-filter: blur(10px);
+}
+
+.java-tagline .live-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #000;
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+    animation: blink 1.5s infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    50% {
+        opacity: 0.5;
+        transform: scale(1.2);
+    }
+}
+
+.java-hero-title {
+    font-size: clamp(3rem, 5vw, 4.2rem);
+    font-weight: 900;
+    line-height: 1.1;
+    color: var(--java-text-light);
+    margin-bottom: 1.5rem;
+    letter-spacing: -1px;
+}
+
+.java-gradient-text {
+    background: linear-gradient(to right, #ffffff, var(--java-primary), #FF8F00);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    display: inline-block;
+}
+
+.java-description {
+    font-size: 1.15rem;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: 3rem;
+    max-width: 95%;
+    font-weight: 300;
+}
+
+.java-hero-ctas {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+    margin-bottom: 3.5rem;
+}
+
+.btn-java-main {
+    padding: 1rem 2.5rem;
+    background: var(--java-primary);
+    color: #000 !important;
+    font-weight: 800;
+    font-size: 1.1rem;
+    border-radius: 8px;
+    border: none;
+    box-shadow: 0 10px 30px rgba(255, 193, 7, 0.3);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    text-decoration: none;
+}
+
+.btn-java-main:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(255, 193, 7, 0.5);
+    background: #fff;
+}
+
+.btn-java-sec {
+    padding: 1rem 2.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--java-secondary-btn-text) !important;
+    font-weight: 600;
+    font-size: 1.1rem;
+    border: 1px solid var(--java-secondary-btn-border);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+}
+
+.btn-java-sec:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: #fff;
+}
+
+/* Feature Metrics */
+.java-hero-metrics {
+    display: flex;
+    gap: 2.5rem;
+    flex-wrap: wrap;
+}
+
+.java-metric-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.java-icon-wrapper {
+    width: 45px;
+    height: 45px;
+    background: rgba(255, 193, 7, 0.15);
+    border: 1px solid rgba(255, 193, 7, 0.2);
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--java-primary);
+    font-size: 1.2rem;
+}
+
+.java-metric-content h4 {
+    font-size: 1.1rem;
+    color: #fff;
+    margin-bottom: 0.1rem;
+    font-weight: 700;
+}
+
+.java-metric-content p {
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.5);
+    margin: 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* Visual Side: Abstract Graphics */
+.java-hero-visuals {
+    position: relative;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.java-visual-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.java-main-img-container {
+    position: absolute;
+    top: 50%;
+    left: 55%;
+    transform: translate(-50%, -50%);
+    width: 460px;
+    height: 460px;
+    border-radius: 50%;
+    padding: 6px;
+    background: conic-gradient(from 0deg, transparent 0%, var(--java-primary) 50%, transparent 100%);
+    animation: ringRotate 8s linear infinite;
+}
+
+@keyframes ringRotate {
+    0% {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    100% {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+
+.java-main-img-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    z-index: 2;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--java-bg-dark);
+    animation: ringCounterRotate 8s linear infinite;
+}
+
+@keyframes ringCounterRotate {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(-360deg);
+    }
+}
+
+.java-main-img-inner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.85;
+    transition: opacity 0.4s ease;
+}
+
+.java-main-img-inner:hover img {
+    opacity: 1;
+}
+
+.java-hero-glow {
+    position: absolute;
+    top: 50%;
+    left: 55%;
+    transform: translate(-50%, -50%);
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(255, 193, 7, 0.2) 0%, transparent 70%);
+    filter: blur(60px);
+    z-index: 1;
+}
+
+.java-floating-card {
+    position: absolute;
+    background: rgba(15, 20, 35, 0.7);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.2rem;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+    z-index: 5;
+    animation: floatAnim 5s ease-in-out infinite;
+}
+
+.java-card-1 {
+    top: 15%;
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.java-card-2 {
+    bottom: 15%;
+    right: 5%;
+    animation-delay: 2.5s;
+}
+
+.java-floating-card .icon-box-float {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #fff;
+    font-size: 1.25rem;
+}
+
+.java-card-1 .icon-box-float {
+    background: linear-gradient(135deg, #FF9800, #F44336);
+}
+
+.java-card-2 .icon-box-float {
+    background: linear-gradient(135deg, #4CAF50, #2E7D32);
+}
+
+.java-floating-card .text-float h5 {
+    color: #fff;
+    font-size: 1rem;
+    margin: 0 0 0.2rem 0;
+    font-weight: 700;
+}
+
+.java-floating-card .text-float p {
+    color: var(--java-primary);
+    font-size: 0.8rem;
+    margin: 0;
+    font-weight: 600;
+}
+
+@keyframes floatAnim {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* Circuit Decoration */
+.java-hero-circuit {
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 40%;
+    height: 100%;
+    background-image: radial-gradient(circle at 100% 50%, rgba(255, 193, 7, 0.05) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+/* Responsiveness */
+@media (max-width: 1200px) {
+    .java-main-img-container {
+        width: 400px;
+        height: 400px;
+        left: 50%;
+    }
+
+    .java-hero-glow {
+        left: 50%;
+    }
+}
+
+@media (max-width: 1024px) {
+    .java-hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2rem;
+    }
+
+    .java-hero-content {
+        order: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .java-description {
+        margin: 0 auto 3rem;
+    }
+
+    .java-hero-ctas,
+    .java-hero-metrics {
+        justify-content: center;
+    }
+
+    .java-hero-visuals {
+        order: 2;
+        height: 450px;
+    }
+
+    .java-main-img-container {
+        width: 350px;
+        height: 350px;
+    }
+}
+
+@media (max-width: 768px) {
+    .java-modern-hero {
+        padding: 4rem 0 5rem;
+    }
+
+    .java-hero-title {
+        font-size: 2.8rem;
+    }
+
+    .java-floating-card {
+        padding: 0.8rem;
+    }
+
+    .java-hero-metrics {
+        gap: 1.5rem;
+    }
+
+    .java-main-img-container {
+        width: 300px;
+        height: 300px;
+    }
+}
+
+@media (max-width: 480px) {
+    .java-hero-title {
+        font-size: 2.2rem;
+    }
+
+    .java-hero-ctas {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .btn-java-main,
+    .btn-java-sec {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .java-main-img-container {
+        width: 250px;
+        height: 250px;
+    }
+
+    .java-card-1 {
+        top: 0;
+        left: 0;
+    }
+
+    .java-card-2 {
+        bottom: 0;
+        right: 0;
+    }
+}

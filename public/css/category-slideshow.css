@@ -1,0 +1,63 @@
+/* Category Slideshow — premium educational UI */
+:root{
+  --cs-gap: 1rem;
+  --cs-card-radius: 12px;
+  --cs-card-bg: linear-gradient(180deg,#fff,#f7fafc);
+  --cs-shadow: 0 8px 30px rgba(13,24,45,.06);
+  --cs-accent: #ff4d3a;
+  --cs-transition-duration: 560ms;
+  --cs-ease: cubic-bezier(.42,0,.58,1);
+}
+
+.category-slideshow,
+.category-slideshow *{box-sizing:border-box}
+
+.category-slideshow{position:relative;width:100%;padding:1rem 0;background:transparent}
+.cs-viewport{position:relative;width:100%;overflow:hidden}
+.cs-track{display:flex;align-items:stretch;transition:transform var(--cs-transition-duration) var(--cs-ease);will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden}
+.cs-slide{flex:0 0 100%;width:100%;min-width:100%;display:grid;grid-template-columns:repeat(var(--cs-cols,6),minmax(0,1fr));gap:var(--cs-gap);align-items:stretch;padding:.5rem .25rem}
+
+/* Category Card */
+.cs-card{height:100%;min-height:70px;background:var(--cs-card-bg);border-radius:var(--cs-card-radius);padding:0.8rem;display:flex;align-items:center;gap:0.75rem;box-shadow:var(--cs-shadow);transition:transform 250ms ease,box-shadow 250ms ease;cursor:pointer;border:1px solid rgba(13,24,45,.04)}
+.cs-card__icon{width:44px;height:44px;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.cs-card__title{font-family:var(--font-heading);font-size:0.95rem;font-weight:700;color:var(--navy);}
+.cs-card:hover{transform:translateY(-6px) scale(1.02);box-shadow:0 18px 50px rgba(13,24,45,.09)}
+.cs-card:focus{outline:2px solid rgba(0,0,0,0.06);outline-offset:2px}
+
+/* Controls */
+.cs-controls{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);display:flex;justify-content:space-between;padding:0 .5rem;pointer-events:none}
+.cs-btn{pointer-events:all;width:44px;height:44px;border-radius:50%;background:#fff;border:1px solid rgba(13,24,45,.06);display:inline-flex;align-items:center;justify-content:center;box-shadow:0 6px 20px rgba(13,24,45,.06);cursor:pointer;transition:transform 180ms ease,background 180ms}
+.cs-btn:hover{transform:translateY(-3px);background:var(--cs-accent);color:#fff}
+
+/* Pagination dots */
+.cs-dots{display:flex;gap:.5rem;align-items:center;justify-content:center;margin-top:.75rem}
+.cs-dot{width:10px;height:10px;border-radius:999px;background:rgba(13,24,45,.12);cursor:pointer;transition:background 180ms}
+.cs-dot.is-active{background:var(--cs-accent)}
+
+/* Skeleton */
+.cs-loading{padding:.5rem .25rem}
+.cs-loading-track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--cs-gap)}
+.cs-skeleton{width:100%;height:70px;background:linear-gradient(90deg,#f0f0f0,#e8e8e8,#f0f0f0);border-radius:10px;overflow:hidden;position:relative}
+.cs-skeleton::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.6),transparent);transform:translateX(-100%);animation:shimmer 1.2s infinite}
+@keyframes shimmer{to{transform:translateX(100%)}}
+
+/* Responsive breakpoints */
+@media (max-width:1100px){
+  .cs-slide{grid-template-columns:repeat(var(--cs-cols,4),minmax(0,1fr))}
+  .cs-loading-track{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:700px){
+  .cs-slide{grid-template-columns:repeat(var(--cs-cols,2),minmax(0,1fr))}
+  .cs-loading-track{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cs-card__title{font-size:.9rem}
+}
+@media (max-width:420px){
+  .cs-slide{grid-template-columns:repeat(var(--cs-cols,1),minmax(0,1fr))}
+  .cs-loading-track{grid-template-columns:repeat(1,minmax(0,1fr))}
+}
+
+/* Accessibility: reduced motion */
+@media (prefers-reduced-motion:reduce){
+  .cs-track{transition:none}
+  .cs-card:hover{transform:none}
+}

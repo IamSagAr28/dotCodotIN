@@ -1,0 +1,683 @@
+:root {
+    --primary-color: #ffc107;
+    --primary-hover: #e5ac00;
+    --bg-dark: #0a0e17;
+    --navy-blue: #0a0c2b;
+    --card-bg: rgba(26, 34, 52, 0.6);
+    --border-color: rgba(255, 255, 255, 0.1);
+    --text-white: #ffffff;
+    --text-gray: #b0b8c4;
+    --font-heading: "Montserrat", sans-serif;
+    --font-body: "Open Sans", sans-serif;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--bg-dark);
+    color: var(--text-white);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: var(--font-heading);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* --- Utilities --- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.9rem 2.2rem;
+    border-radius: 50px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: #000;
+    border: none;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px rgba(255, 193, 7, 0.3);
+}
+
+/* --- Hero Section --- */
+.hero {
+    position: relative;
+    padding: 6rem 0 8rem;
+    min-height: 60vh;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+.hero-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background: radial-gradient(100% 100% at 0% 0%, #0d1b3e 0%, #030712 100%);
+}
+
+.badge {
+    display: inline-block;
+    background-color: var(--primary-color);
+    padding: 0.5rem 1.25rem;
+    border-radius: 50px;
+    margin-bottom: 2rem;
+}
+
+.badge span {
+    color: #000;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+.hero h1 {
+    font-size: 3.5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -1px;
+}
+
+.hero h1 .highlight {
+    color: var(--primary-color);
+}
+
+.hero .image {
+    height: 520px;
+    margin-top: -50px;
+    margin-left: -300px;
+}
+
+/* --- Layout --- */
+.page-layout {
+    padding: 4rem 0 6rem;
+    background-color: #fff;
+    color: #333;
+    display: flex;
+    justify-content: flex-end;
+    /* Push content to edges */
+    position: relative;
+}
+
+.main-content {
+    flex: 1;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+/* --- Sidebar --- */
+.sidebar {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 100px;
+    /* Offset from top nav */
+    z-index: 999;
+    width: 320px;
+    height: fit-content;
+    margin-right: 0;
+    transition: var(--transition);
+}
+
+.sidebar-card {
+    background: var(--navy-blue);
+    padding: 2.5rem 1.8rem;
+    border-radius: 20px 0 0 20px;
+    box-shadow: -15px 15px 40px rgba(0, 0, 0, 0.15);
+    border: 1.5px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+}
+
+.sidebar-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+    position: relative;
+    padding-bottom: 10px;
+}
+
+.sidebar-card h3::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background: var(--primary-color);
+    border-radius: 3px;
+}
+
+.sidebar-links {
+    list-style: none;
+}
+
+.sidebar-links li {
+    margin-bottom: 1rem;
+}
+
+.sidebar-links a {
+    color: rgba(255, 255, 255, 0.8);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-weight: 500;
+    transition: var(--transition);
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-links a:hover {
+    color: var(--primary-color);
+    transform: translateX(5px);
+}
+
+.sidebar-links a i {
+    color: var(--primary-color);
+    font-size: 0.8rem;
+}
+
+/* --- Content Blocks --- */
+.section-header h2 {
+    font-size: 30px;
+    font-weight: bold;
+
+    color: var(--navy-blue);
+    margin-left: -100px;
+}
+
+.section-header1 h2 {
+    font-size: 30px;
+    font-weight: bold;
+
+    color: var(--navy-blue);
+    margin-left: 5px;
+    margin-top: 20px;
+}
+
+.c-text p {
+    margin-top: 20px;
+    margin-left: 10px;
+}
+
+.features {
+    display: flex;
+    justify-content: space-between;
+    max-width: 900px;
+    margin: auto;
+    gap: 20px;
+}
+
+.feature-column {
+    flex: 1;
+}
+
+.feature-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.feature-item i {
+    font-size: 20px;
+}
+
+.blue {
+    color: #071b67;
+}
+
+.blue:hover {
+    color: rgb(243, 191, 37);
+}
+
+.feature-item span {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111;
+}
+
+.scroll-box {
+    width: 700px;
+    height: 420px;
+    margin-left: 50px;
+
+    padding: 15px;
+    overflow-y: auto;
+    background: #fff;
+}
+
+.course-box {
+    background: #fff;
+    border: 1px solid #ddd;
+    height: 130px;
+    width: 660px;
+}
+
+.course-box h3 {
+    font-size: 19px;
+    font-weight: 600;
+    color: #1d2b4f;
+    margin-left: 15px;
+    margin-top: 5px;
+}
+
+.duration {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #f5a300;
+    font-size: 13px;
+    margin-left: 2px;
+}
+
+.duration i {
+    font-size: 15px;
+    margin-left: 15px;
+}
+
+.course-box a {
+    display: block;
+    text-decoration: none;
+    color: #ff2b2b;
+    font-size: 14px;
+
+    font-weight: 500;
+    margin-left: 15px;
+}
+
+.price {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-top: -20px;
+    margin-right: 15px;
+}
+
+.new-price {
+    font-size: 16px;
+    font-weight: 700;
+    color: #1d2b4f;
+}
+
+.old-price {
+    font-size: 13px;
+    color: #888;
+    text-decoration: line-through;
+    margin-right: 20px;
+}
+
+/* Scrollbar Design */
+.scroll-box::-webkit-scrollbar {
+    width: 8px;
+}
+
+.scroll-box::-webkit-scrollbar-track {
+    background: #ddd;
+}
+
+.scroll-box::-webkit-scrollbar-thumb {
+    background: white;
+    border-radius: 10px;
+}
+
+.scroll-box::-webkit-scrollbar-thumb:hover {
+    background: #171717;
+}
+
+/* summer internship for ece student */
+
+.s-i-ece h3{
+    font-size: 20px;
+    color: black;
+    font-weight: bold;
+    margin-top: 50px;
+}
+
+.iscse {
+    
+    width: 900px;
+    
+}
+.iscse p{
+    font-size: 15px;
+    margin-top: 10px;
+}
+
+.glims {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.glims h3 {
+    font-size: 30px;
+    color: #000;
+    font-weight: bolder;
+    margin-top: 3px;
+    margin-left: -40px;
+}
+
+.text {
+    font-size: 14px;
+    text-align: justify;
+}
+
+.g-pic {
+    height: 310px;
+    width: 150%;
+
+    display: flex;
+    align-content: center;
+    justify-content: space-evenly;
+    margin-left:-100px;
+}
+
+.pic {
+    margin-top: 50px;
+    height: 250px;
+    width: 267px;
+    border: 1px solid rgb(226, 220, 220);
+    border-radius: 5px;
+}
+
+.pic img {
+    height: 225px;
+    margin-left: 12px;
+    margin-top: 9px;
+    width: 243px;
+    border-radius: 3px;
+}
+
+.CSEE-fluid h3 {
+    font-size: 30px;
+    color: #000;
+    font-weight: bolder;
+    text-align: center;
+    margin-top: -56px;
+}
+.CSEE-fluid{
+    background-color: rgb(255, 252, 252);
+}
+
+.page p {
+    font-size: 16px;
+    width: 85%;
+    max-width: 900px;
+    text-align: center;
+    margin: 0 auto 90px;
+    line-height: 1.6;
+}
+
+.cse-fluid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    margin-top: 30px;
+    margin-left: 30px;
+    margin-bottom: 90px;
+    
+}
+
+ .cse {
+    margin-top: 35px;
+    height: 380px;
+    width: 60%;
+    border: 1px solid rgb(226, 220, 220);
+    border-radius: 5px;
+    background-color: white;
+    box-shadow: rgba(17, 17, 26, 0.1) 0px 0px 16px;
+}
+
+ .cse img {
+    height: 90px;
+    width: 90px;
+    align-items: center;
+    margin: auto;
+    margin-top: 20px;
+}
+
+.cse h5 {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.para p {
+    margin-top: 5px;
+    font-size: 14px;
+    text-align: center;
+    text-align: justify;
+    height: 100px;
+    width: 300px;
+    margin-left: 11px;
+} 
+
+
+.cse {
+    margin: 35px auto 0;
+    height: 380px;
+    width: 90%;
+    border: 1px solid rgb(226, 220, 220);
+    border-radius: 5px;
+    background-color: white;
+    box-shadow: rgba(17, 17, 26, 0.1) 0px 0px 16px;
+    padding: 16px;
+    box-sizing: border-box;
+    
+}
+
+.cse img {
+    display: block;
+    height: 90px;
+    width: 90px;
+    margin: 0 auto;
+}
+
+.cse h5 {
+    text-align: center;
+    font-weight: bold;
+    margin-top: 20px;
+}
+
+.para p {
+    margin: 10px auto 0;
+    font-size: 14px;
+    text-align: justify;
+    width: 90%;
+    height: auto;
+    line-height: 1.6;
+}
+.cse-student {
+    margin-bottom: 300px;
+}
+
+.cse-student h2 {
+    font-weight: bolder;
+    text-align: center;
+    font-size: 25px;
+    color: black;
+}
+
+.cse-student p {
+    text-align: center;
+}
+
+.cse-student1 {
+    height: 500px;
+    width: 100%;
+
+    display: flex;
+    align-content: center;
+    justify-content: space-evenly;
+}
+
+.cse1 {
+    height: 500px;
+    width: 80%;
+}
+
+.cse1 img {
+    height: 750px;
+    width: 450px;
+    margin-left: 200px;
+}
+
+.cse1 h3 {
+    color: black;
+    font-weight: bold;
+    font-size: 30px;
+    margin-left: -98px;
+}
+
+.cse1 p {
+    text-align: start;
+    margin-top: 10px;
+    margin-left: -100px;
+}
+
+#duration p {
+    text-justify: justify;
+    margin-left: -200px;
+}
+
+.internship-ece{
+    margin-bottom: 200px;
+  
+}
+
+.internship-ece h3 {
+    text-align: center;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+
+.internship-ece div {
+    text-align: center;
+    height: 70px;
+    width: 75%;
+    margin: auto;
+    font-family:
+        "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
+    margin-top: 5px;
+    color: #444;
+    font-weight: 400;
+}
+
+.student-review h3 {
+    text-align: center;
+    font-size: 30px;
+    color: black;
+    font-weight: bold;
+    margin-bottom: 10px;
+    margin-top: -30px;
+}
+
+.youtube-video {
+    height: 380px;
+    width: 90%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    margin-left: 200px;
+    margin-bottom: 90px;
+}
+
+.video {
+    height: 310px;
+    width: 310px;
+}
+
+.video iframe {
+    /* width="310" height="315"  */
+    height: 315px;
+    width: 310px;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+}
+
+.faq h3 {
+    text-align: center;
+    font-size: 35px;
+    font-weight: bold;
+    padding: 10px;
+}
+
+.faq {
+    margin-top: -80px;
+}
+
+.faq-1 {
+    width: 78%;
+    margin: 50px auto;
+    margin-top: -3px;
+}
+
+details {
+    /* margin: 15px 0; */
+    border: 1px solid #c0c1ca;
+
+    padding: 20px;
+}
+
+details:hover {
+    background: lightblue;
+    border-radius: 5px;
+    border: 1px solid #2b41e3;
+}
+
+summary {
+    font-size: 15px;
+
+    cursor: pointer;
+}
+
+summary:hover {
+    color: blue;
+    background: lightblue;
+}
+
+details p {
+    margin-top: 10px;
+    color: #151515;
+    background: white;
+    line-height: 1.6;
+    width: 100%;
+    padding: 20px;
+}
